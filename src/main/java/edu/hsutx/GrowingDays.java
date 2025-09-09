@@ -22,8 +22,17 @@ public class GrowingDays {
      * @param threshold The temperature threshold for calculating growing degree days.
      */
     GrowingDays(double[] degrees, double threshold) {
-        // TODO - Complete this method.  Fill degreeDays and cumulativeDegreeDays appropriately.
-    }
+        degreeDays = new double[degrees.length];
+        cumulativeDegreeDays = new double [degrees.length];
+
+        double sum = 0;
+        for (int i=0; i<degrees.length; i++) {
+            degreeDays[i] = degrees[i] - threshold;
+            sum = sum + degreeDays[i];
+            if (sum <= 0) sum = 0;
+            cumulativeDegreeDays[i] = sum;
+        }
+    } 
 
     /**
      * Constructs a {@code GrowingDays} object by reading average daily temperatures from
@@ -88,7 +97,21 @@ public class GrowingDays {
      * @return The index of the first day where cumulative degree days exceed the threshold.
      */
     public int getDayOverCDHelper(int left, int right, double threshold) {
-        // TODO - Complete this method
+        if (left > right) return -1;
+
+        int mid = left + (right - left) / 2;
+
+        if (cumulativeDegreeDays[mid] >= threshold) {
+            if (mid == 0 || cumulativeDegreeDays[mid - 1] < threshold) {
+                return mid;
+            }
+            else {
+                return getDayOverCDHelper(left, mid - 1, threshold);
+            }
+        }
+        else {
+            return getDayOverCDHelper(mid + 1, right, threshold);
+        }
     }
 
     /**

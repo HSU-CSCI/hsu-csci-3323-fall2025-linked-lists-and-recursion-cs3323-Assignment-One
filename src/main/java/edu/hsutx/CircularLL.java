@@ -42,7 +42,12 @@ public class CircularLL<E> {
      * @return {@code true} if the list is empty, otherwise {@code false}
      */
     public boolean isEmpty() {
-        // TODO - Complete this method
+        if (size == 0) {
+            return true;
+        }
+        else { 
+            return false;
+        } 
     }
 
     /**
@@ -52,7 +57,19 @@ public class CircularLL<E> {
      * @param e the element to add
      */
     public void addFirst(E e) {
-        // TODO - Complete this method
+       Node<E> newNode = new Node<>(e,null);
+
+       if (isEmpty()) {
+            head = newNode;
+            tail = newNode;
+            newNode.setNext(newNode);
+       }
+       else {
+            newNode.setNext(head);
+            head = newNode;
+            tail.setNext(head);
+       }
+       size++;
     }
 
     /**
@@ -62,7 +79,19 @@ public class CircularLL<E> {
      * @param e the element to add
      */
     public void addLast(E e) {
-        // TODO - Complete this method
+        Node<E> newNode = new Node<>(e,null);
+
+       if (isEmpty()) {
+            head = newNode;
+            tail = newNode;
+            newNode.setNext(newNode);
+       }
+       else {
+            newNode.setNext(head);
+            tail.setNext(newNode);
+            tail = newNode;
+       }
+       size++;
     }
 
     /**
@@ -73,11 +102,20 @@ public class CircularLL<E> {
      */
     public E removeFirst() {
         if (isEmpty()) return null;
-        Node<E> head = tail.getNext();
-        if (head == tail) tail = null;
-        else tail.setNext(head.getNext());
+
+        E answer = head.getData();
+
+        if (head == tail) {
+            head = null;
+            tail = null;
+        }
+        else {
+            head = head.getNext();
+            tail.setNext(head);
+        }
+
         size--;
-        return head.getData();
+        return answer;
     }
 
     /**
@@ -85,7 +123,10 @@ public class CircularLL<E> {
      * shifting the head of the list to the next element.
      */
     public void rotate() {
-        // TODO - Complete this method
+        if (!isEmpty()) {
+            tail = tail.getNext();
+            head = tail.getNext();
+        }
     }
 
     /**
@@ -94,7 +135,10 @@ public class CircularLL<E> {
      * @return the first element of the list, or {@code null} if the list is empty
      */
     public E first() {
-        // TODO - Complete this method
+        if (isEmpty()) {
+            return null;
+        }
+        return head.getData();
     }
 
 }
